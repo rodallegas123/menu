@@ -258,9 +258,9 @@ const I = "1/2 scoop";
 const drinks = [
   // HOLIDAY (16 oz only)
   {id:"peppermint-mexican-mocha", name:"Peppermint Mexican Mocha", fam:"holiday",
-   ing:[["Chocolate Abuelita syrup","2 oz",null],["Peppermint syrup","2 1/2 oz",null],["Espresso","2 shots",null],["Milk","Fill, leave room for toppings",null],["Whipped cream","Top",null],["Holiday sprinkles","On top",null]],
-   flags:["Recipe card does not say hot or iced. Confirm whether the milk is steamed"],
-   steps:["Add both syrups to the cup.","Add 2 shots of espresso and stir.","Fill with milk, leaving room for toppings.","Top with whipped cream and holiday sprinkles."]},
+   ing:[["Chocolate Abuelita syrup","2 oz",null],["Peppermint syrup","2 1/2 oz",null],["Espresso","2 shots",null],["Milk (steamed for hot, cold for iced)","Fill, leave room for toppings",null],["Ice (iced only)","Top off",null],["Whipped cream","Top",null],["Holiday sprinkles","On top",null]],
+   steps:["Add both syrups to the cup.","Add 2 shots of espresso and stir.","Hot: fill with steamed milk, leaving room for toppings. Iced: add cold milk, then top off with ice, leaving room for toppings.","Top with whipped cream and holiday sprinkles."],
+   notes:["Made hot or iced. Ask the customer if the order does not say"]},
   {id:"gingerbread-hot-chocolate", name:"Gingerbread Hot Chocolate", fam:"holiday",
    alert:"Handle with caution. This drink is extremely hot.",
    ing:[["Chocolate Abuelita syrup","1 1/2 oz",null],["Gingerbread syrup","1 1/2 oz",null],["Milk (steamed)","Fill",null],["Marshmallow fluff","Top",null],["Gingerbread cookie","1, on top of the fluff",null]],

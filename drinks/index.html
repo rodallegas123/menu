@@ -251,11 +251,32 @@ ol li::before{content:counter(s);position:absolute;left:0;top:12px;width:42px;he
 </div>
 
 <script>
-const families = {fall:"Fall menu", latte:"Lattes", classic:"Iced classics", matcha:"Matcha", hot:"Hot drinks", frappe:"Frappes", refresh:"Refreshers and lemonades", shake:"Shakes", foam:"Cold foams", syrup:"House syrups"};
+const families = {holiday:"Holiday menu", fall:"Fall menu", latte:"Lattes", classic:"Iced classics", matcha:"Matcha", hot:"Hot drinks", frappe:"Frappes", refresh:"Refreshers and lemonades", shake:"Shakes", foam:"Cold foams", syrup:"House syrups"};
 // Each ingredient: [name, 16 oz amount, 20 oz amount]; null means not made in that size.
 // Items with one:true have no size switch: [name, amount]
 const I = "1/2 scoop";
 const drinks = [
+  // HOLIDAY (16 oz only)
+  {id:"peppermint-mexican-mocha", name:"Peppermint Mexican Mocha", fam:"holiday",
+   ing:[["Chocolate Abuelita syrup","2 oz",null],["Peppermint syrup","2 1/2 oz",null],["Espresso","2 shots",null],["Milk","Fill, leave room for toppings",null],["Whipped cream","Top",null],["Holiday sprinkles","On top",null]],
+   flags:["Recipe card does not say hot or iced. Confirm whether the milk is steamed"],
+   steps:["Add both syrups to the cup.","Add 2 shots of espresso and stir.","Fill with milk, leaving room for toppings.","Top with whipped cream and holiday sprinkles."]},
+  {id:"gingerbread-hot-chocolate", name:"Gingerbread Hot Chocolate", fam:"holiday",
+   alert:"Handle with caution. This drink is extremely hot.",
+   ing:[["Chocolate Abuelita syrup","1 1/2 oz",null],["Gingerbread syrup","1 1/2 oz",null],["Milk (steamed)","Fill",null],["Marshmallow fluff","Top",null],["Gingerbread cookie","1, on top of the fluff",null]],
+   steps:["Add both syrups to the cup.","Fill with steamed milk and stir until well combined.","Top with marshmallow fluff.","Finish with a gingerbread cookie on top of the marshmallow fluff."],
+   notes:["Serve without a lid so guests can enjoy the marshmallow fluff topping"]},
+  {id:"sugar-cookie-latte-hot", name:"Sugar Cookie Latte (Hot)", fam:"holiday",
+   ing:[["House made sugar cookie syrup","3 oz",null],["Espresso","2 shots",null],["Milk (steamed)","Fill, leave room for 2 oz foam",null],["Sugar cookie cold foam","2 oz",null],["Holiday sprinkles","On top",null]],
+   steps:["Add the sugar cookie syrup to the cup.","Add 2 shots of espresso and stir.","Fill with steamed milk, leaving room for 2 oz of cold foam.","Top with 2 oz of sugar cookie cold foam.","Garnish with holiday sprinkles."]},
+  {id:"sugar-cookie-latte-iced", name:"Sugar Cookie Latte (Iced)", fam:"holiday",
+   ing:[["House made sugar cookie syrup","2 oz",null],["Espresso","2 shots",null],["Milk","5 oz",null],["Ice","Leave room for foam",null],["Sugar cookie cold foam","Top",null],["Holiday sprinkles","On top",null]],
+   flags:["Recipe card does not give the cold foam amount for the iced version (hot uses 2 oz)"],
+   steps:["Add the sugar cookie syrup to the cup.","Add 2 shots of espresso and stir.","Add 5 oz of milk.","Add ice, leaving room for cold foam.","Top with sugar cookie cold foam.","Garnish with holiday sprinkles."]},
+  {id:"sugar-cookie-cf", name:"Sugar Cookie Cold Foam", fam:"holiday", one:true, tag:"Per drink",
+   ing:[["Vanilla cold foam","2 oz"],["House made sugar cookie syrup","1 oz"]],
+   steps:["Combine the vanilla cold foam and sugar cookie syrup.","Froth until well combined and creamy.","Use it to top the Sugar Cookie Latte, then garnish the drink with holiday sprinkles."]},
+
   // FALL
   {id:"spanish-latte", name:"Spanish Latte", fam:"fall",
    ing:[["Lechera","Drizzle",null],["Homemade pumpkin syrup","1 oz",null],["Espresso","2 shots",null],["Milk","4 oz",null],["Pumpkin pie spice","1/32 tsp (a smidge)",null],["Ice","1 scoop, top off if needed",null],["Pumpkin cold foam","Top",null],["Pumpkin pie spice","Sprinkle on foam",null]],
@@ -468,6 +489,7 @@ const drinks = [
 ];
 
 const icons = {
+  "peppermint-mexican-mocha":"🍬","gingerbread-hot-chocolate":"🍪","sugar-cookie-latte-hot":"🎄","sugar-cookie-latte-iced":"🧊","sugar-cookie-cf":"☁️",
   "spanish-latte":"🎃","pumpkin-chai":"🎃","pumpkin-banana-bread-latte":"🎃","pumpkin-horchata":"🎃",
   "banana-bread-latte":"🍞","biscoff-latte":"🍪","dubai-latte":"🍫","rainbow-crunch-latte":"🌈",
   "honey-vanilla-cinnamon-latte":"🍯","cinnamon-brown-sugar-latte":"🤎","esponjita-latte":"🥥","mazapan-latte":"🥜","horchata-latte":"🥛",
@@ -478,7 +500,7 @@ const icons = {
   "pumpkin-cf":"🎃","pumpkin-banana-bread-cf":"🎃","banana-cf":"🍌","banana-bread-cf":"🍞","biscoff-cf":"🍪","brown-sugar-cf":"🤎","lavender-cf":"💜","coconut-cf":"🥥",
   "frappe-syrup":"🧂","espresso":"☕","iced-latte":"🧊","iced-mexican-mocha":"🍫","iced-americano":"🧊","house-chai":"🫖","matcha-latte":"🍵","horchata-matcha":"🥛","strawberry-horchata-matcha":"🍓","hot-latte":"☕","cappuccino":"☕","hot-caramel-macchiato":"🍮","hot-mexican-mocha":"🍫","hot-mazapan-latte":"🥜","hot-chocolate":"🍫","hot-house-chai":"🫖","hot-americano":"☕","caramel-macchiato":"🍮","blueberry-syrup":"🫐"
 };
-const famIcon = {fall:"🎃",latte:"☕",classic:"🧊",hot:"🔥",matcha:"🍵",frappe:"🥤",refresh:"🍋",shake:"🥤",foam:"☁️",syrup:"🫙"};
+const famIcon = {holiday:"🎄",fall:"🎃",latte:"☕",classic:"🧊",hot:"🔥",matcha:"🍵",frappe:"🥤",refresh:"🍋",shake:"🥤",foam:"☁️",syrup:"🫙"};
 const iconOf = d => icons[d.id] || famIcon[d.fam] || "☕";
 const $ = id => document.getElementById(id);
 const sizesOf = d => d.one ? [] : ["16","20"].filter(s => d.ing.some(r => r[s==="16"?1:2] !== null));
@@ -521,8 +543,9 @@ function notesOf(d){
   const uniq = [...new Set(houseMade)];
   if (d.fam==="syrup") out.push("House made. Shake the bottle well before every pour");
   else if (uniq.length) out.push("Shake the " + uniq.join(" and ") + " well before pouring");
-  const hasFoam = d.fam==="foam" || d.ing.some(r=>/cold foam/i.test(r[0]));
-  if (d.fam==="foam") out.push("Shake the cold foam bottle and listen for the spring ball rattling inside. No rattle means the ball is missing and the foam won't get thick, so replace it before using");
+  const isFoam = d.fam==="foam" || /-cf$/.test(d.id);
+  const hasFoam = isFoam || d.ing.some(r=>/cold foam/i.test(r[0]));
+  if (isFoam) out.push("Shake the cold foam bottle and listen for the spring ball rattling inside. No rattle means the ball is missing and the foam won't get thick, so replace it before using");
   if (hasFoam) out.push("If the cold foam is runny or watery after mixing flavors, froth it with the frother until thick before pouring");
   if (d.ing.some(r=>/strawberry horchata/i.test(r[0]))) out.push("Mix the strawberry horchata before pouring. It settles while it sits");
   return out;
@@ -530,12 +553,12 @@ function notesOf(d){
 
 // Flavored cold foams: show the foam recipe on the drink so it can be made on the same page
 function foamsOf(d){
-  if (d.fam==="foam") return [];
+  if (d.fam==="foam" || /-cf$/.test(d.id)) return [];
   const out=[];
   d.ing.forEach(r=>{
     const n=r[0].toLowerCase().trim();
     if(!/cold foam$/.test(n) || /^(vanilla |strawberry )?cold foam$/.test(n)) return;
-    const f=drinks.find(x=>x.fam==="foam" && x.name.toLowerCase()===n);
+    const f=drinks.find(x=>(x.fam==="foam" || /-cf$/.test(x.id)) && x.name.toLowerCase()===n);
     if(!f || out.includes(f)) return;
     out.push(f);
   });

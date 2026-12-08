@@ -48,3 +48,12 @@ These are flagged only. Nothing has been deleted.
 | `prep/start.txt` | A text file that only contains the letter "A". No page reads it. It looks like a leftover test file. |
 | `rancho/drinks.html` | A shortcut nothing links to. The Rancho tablet home has no drinks button, so it is only useful if a Rancho tablet was bookmarked to it. |
 | `galleria/drinks.html` | A shortcut nothing links to. The Galleria tablet home links straight to `drinks/?shop=galleria` instead. Only useful if a tablet was bookmarked to it. |
+
+## English and Spanish
+
+| File | What it does |
+|---|---|
+| `lang/lang.js` | The English and Español button on the drink recipes and the three prep recipe pages. The choice stays on that tablet until someone switches back. |
+| `lang/recipes-es.js` | The Spanish wording for every drink and prep recipe, matched to the English text. A recipe line with no Spanish yet shows in English. When a recipe is added or its wording changes, add its Spanish here too. |
+
+Prep Check, Staff Alert, Tidy Check, Team Tips and Food Handler Cards stay in English.

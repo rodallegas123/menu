@@ -2,6 +2,12 @@
    A recipe line with no Spanish here shows in English, so a new or edited recipe never goes blank. */
 window.PSICY_ES = {
  "text": {
+  "Add the Mexican mocha syrup (3 oz for 16 oz, 4 oz for 20 oz).": "Agrega el jarabe de moca mexicano (3 oz para 16 oz, 4 oz para 20 oz).",
+  "Heat the milk. Whole milk comes hot from the espresso machine, which uses the milk container we fill in the morning. Oat or almond milk goes in the milk warmers, never the microwave.": "Calienta la leche. La leche entera sale caliente de la máquina de espresso, que usa el recipiente de leche que llenamos en la mañana. La leche de avena o de almendra va en los calentadores de leche, nunca en el microondas.",
+  "Pour the hot milk in and stir.": "Vierte la leche caliente y mezcla.",
+  "Top off with whipped cream.": "Termina con crema batida encima.",
+  "Whole milk: use the espresso machine. It pulls the milk from its built in milk container and heats it for you": "Leche entera: usa la máquina de espresso. Toma la leche de su recipiente integrado y la calienta por ti",
+  "Oat or almond milk: heat it in the milk warmers. Never use the microwave": "Leche de avena o de almendra: caliéntala en los calentadores de leche. Nunca uses el microondas",
   "$7.00": "$7.00",
   "$7.50": "$7.50",
   "Abuelita chocolate": "Chocolate Abuelita",
@@ -515,6 +521,7 @@ window.PSICY_ES = {
   "Xanthan gum": "Goma xantana"
  },
  "amt": {
+  "Fill to top": "Llenar hasta arriba",
   "1": "1",
   "2": "2",
   "3": "3",
